@@ -51,7 +51,7 @@ async def help_command(update: Update,
 
 async def about(update: Update, 
                 context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("Версия бота: 0.7 \n" \
+    await update.message.reply_text("Версия бота: 0.8 \n" \
                                     "Автор бота: Elaman")
 
 async def random_number(update: Update , 
@@ -82,7 +82,6 @@ async def dice(update: Update,
 
 async def repeat_message(update: Update, 
                          context: ContextTypes.DEFAULT_TYPE):
-    now = datetime.now()
 
     text = update.message.text.lower()
     name = update.effective_user.first_name
@@ -91,7 +90,7 @@ async def repeat_message(update: Update,
     elif text in answers:
         await update.message.reply_text(answers[text])
     elif text in ["время", "уақыт", "дата"]:
-        await update.message.reply_text(f"Бүгінгі күн және уақыт {cur_time()}")
+        await update.message.reply_text(f"Бүгінгі күн және уақыт: {cur_time()}")
     else:
         await update.message.reply_text("Өкінішке орай бұл" 
                                         f" сөзге '{update.message.text}' жауабым жоқ")
@@ -107,7 +106,6 @@ async def user_info(update: Update,
     
 async def command_time(update: Update, 
                context: ContextTypes.DEFAULT_TYPE):
-    now = datetime.now()
     await update.message.reply_text(f"Бүгінгі күн және уақыт: {cur_time()}")
 
 async def repeat(update: Update,
