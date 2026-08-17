@@ -47,7 +47,11 @@ async def help_command(update: Update,
         "/coin - тиынды лақтыру \n" \
         "/userinfo - сен туралы ақпарат \n" \
         "/time - уақыт және күн \n" \
-        "/repeat - жазған сөзіңді қайталау \n")
+        "/repeat - жазған сөзіңді қайталау \n" \
+        "/reitings - Оқу кезіндегі Рейтинг_1 немесе Рейтинг_2 ні санау, \n" \
+                "Қолданылуы: /reitings Сред.успеваемость Рубежныйдың бағасы, пробел арқылы!\n" \
+        "/exam - Қортынды бағаны білі үшін\n" \
+                "Қолданылуы: Рейтинг допуска Сессия бағасы, Пробел арқылы!")
 
 async def about(update: Update, 
                 context: ContextTypes.DEFAULT_TYPE):
@@ -116,6 +120,43 @@ async def repeat(update: Update,
     
     await update.message.reply_text(" ".join(context.args))
 
+
+async def reiting1_or_reiting2(update: Update,
+                                context: ContextTypes.DEFAULT_TYPE):
+    if len(context.args) != 2:
+        await update.message.reply_text("Қолданылуы: '/reitings 75 65'")
+        return
+
+    try:
+        num1 = int(context.args[0])
+        num2 = int(context.args[1])
+    except ValueError:
+        await update.message.reply_text("Тек сандар енгізу керек!!!\n" \
+                                        "Қолданылуы: '/reitings 100 50'")
+        return
+
+    reiting = (num1 + num2) / 2 
+    await update.message.reply_text(f"Сенің Рейтингің: {reiting} тең")
+
+
+async def exam(update: Update,
+               context: ContextTypes.DEFAULT_TYPE):
+    if len(context.args) != 2:
+        await update.message.reply_text("Қолданылуы: '/exam 50 95'")
+        return
+
+    try:
+        num1 = int(context.args[0])
+        num2 = int(context.args[1])
+    except ValueError:
+        await update.message.reply_text("Тек сандар енгізу керек!!!!\n" \
+                                        "Қолданылуы: '/exam 90 90'")
+        return
+
+    result_exam = (num1 * 0.6) + (num2 * 0.4)
+    await update.message.reply_text(f"Қорытынды баға: {result_exam} тең!")
+
+
 async def unknown(update: Update,
                   context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("Белгісіз команда \n" \
@@ -133,6 +174,8 @@ app.add_handler(CommandHandler("coin", coin))
 app.add_handler(CommandHandler("userinfo", user_info))
 app.add_handler(CommandHandler("time", command_time))
 app.add_handler(CommandHandler("repeat", repeat))
+app.add_handler(CommandHandler("reitings", reiting1_or_reiting2))
+app.add_handler(CommandHandler("exam", exam))
 app.add_handler(MessageHandler(filters.COMMAND, unknown))
 
 app.run_polling()
